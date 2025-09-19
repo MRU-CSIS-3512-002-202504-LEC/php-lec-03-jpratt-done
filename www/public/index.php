@@ -1,6 +1,8 @@
 <?php
 require '../coretools.php';
 
+
+
 require path_to('core/Router.php');
 
 $router = new Router();

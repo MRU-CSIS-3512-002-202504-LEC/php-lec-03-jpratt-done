@@ -10,7 +10,8 @@ define('PROJECT_ROOT', __DIR__);
  *   path_to('core/Router.php') gives you the proper path to Router.php, 
  *   no matter what directory you're in.
  */
-function path_to($resource) {
+function path_to($resource)
+{
     return PROJECT_ROOT . "/$resource";
 }
 
@@ -18,7 +19,8 @@ function path_to($resource) {
 // Useful for those situations where you want to do a trace statement,
 // and then want to immediately stop execution so that other things later
 // on in the code don't happen!
-function dd($var, $title = "") {
+function dd($var, $title = "")
+{
     d($var, $title);
     die();
 }
@@ -27,7 +29,8 @@ function dd($var, $title = "") {
 // Got this from a Laracasts episode at one point? Or a php.net comment?
 // Modified it a bit, because OCD.
 // Yes, this function totally violates my suggestion of "don't echo markup!"
-function d($var, $title = "") {
+function d($var, $title = "")
+{
     // Put a horizontal rule in to visually separate things in browser.
     echo "<hr>";
 
@@ -49,11 +52,26 @@ function d($var, $title = "") {
     echo "<hr>";
 }
 
+/**
+ * Useful for styling navigation - returns true iff the given target
+ * matches the current URL path.
+ * 
+ * Currently breaks if there's a query string. There are ways around that,
+ * but that's an exercise for the reader. 😁
+ * 
+ * Saw this on Laracasts at some point. Stupid memory....
+ */
+function url_path_matches($target)
+{
+    return $_SERVER['REQUEST_URI'] === $target;
+}
+
 
 // Modified from: https://www.php.net/manual/en/function.session-destroy.php#example-4820
 // 
 // Assumption: session_start() has been called prior to this call.
-function nuke_session() {
+function nuke_session()
+{
 
     // Clear all session variables.
     $_SESSION = [];
